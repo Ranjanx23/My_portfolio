@@ -1,30 +1,9 @@
-# Ranjan Kumar Sahu — Portfolio
+# YUG.exe | Ranjan Kumar Sahu
 
-A clean, beginner-friendly personal portfolio website for **Ranjan Kumar Sahu**, showcasing expertise in **Java**, **Web Development**, and **Agentic AI**.
+My pixel-art portfolio set above Bengaluru at sunset. Explore projects, skills and contact links or play Star Rush, a 15-second game with a local high score. Sound effects are off by default.
 
-## Project Structure
+Open index.html directly or run `python3 -m http.server 8000` from the repository. No build step or API keys required.
 
-```text
-My Portfolio/
-├── index.html   # Main HTML page (Header, Hero, Expertise, Projects, Contact)
-├── style.css    # Clean CSS styling using Flexbox and card layouts
-└── README.md    # Project documentation
-```
+[LinkedIn](https://www.linkedin.com/in/ranjanx08) · [GitHub](https://github.com/Ranjanx23)
 
-## Features
-
-- Personalized branding (`Ranjan`) with smooth scroll navigation (`Expertise`, `Projects`, `About`, `Contact`)
-- Hero section with role tagline (`Java • Web Dev • Agentic AI`) and action buttons
-- **Expertise** cards highlighting Java, Web Development, and Agentic AI
-- **Featured Projects** section ready for your GitHub project links
-- **Contact** section with Email, GitHub, and LinkedIn buttons
-
-## How to Run
-
-1. Open the `My Portfolio` folder.
-2. Double-click `index.html` to view the site in any web browser.
-
-## Technologies Used
-
-- **HTML5**
-- **CSS3** (Flexbox, responsive wrapping, hover transitions)
+Press Start 2P is bundled under the SIL Open Font License (OFL.txt).
