@@ -43,3 +43,21 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
   })
   art.addEventListener('pointerleave',()=>canvas.style.transform='')
 }
+
+// Keep every item visible without JS and skip motion for keyboard focus.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      const row = entry.target
+      observer.unobserve(row)
+      if (row.contains(document.activeElement)) continue
+      const items = row.querySelectorAll('li, article, a')
+      items.forEach((item, index) => {
+        item.style.setProperty('--delay', (index * 42) + 'ms')
+        item.classList.add('enter')
+      })
+    }
+  }, {rootMargin:'0px 0px 24px 0px'})
+  document.querySelectorAll('#projects .grid, .skill-row, .links').forEach(row => observer.observe(row))
+}

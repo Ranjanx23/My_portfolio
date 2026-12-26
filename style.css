@@ -54,3 +54,48 @@ footer p{margin-bottom:25px}
 @media(max-width:980px){.grid{grid-template-columns:1fr}.intro{grid-template-columns:59% 41%}.bar,nav{gap:24px}.bio p{font-size:16px}#skills p{margin:6px 0}.actions{gap:18px}}
 @media(max-width:760px){.wrap{width:89%}.bar{flex-wrap:wrap;padding:18px 0;gap:19px}nav{order:3;width:100%;justify-content:space-between}.brand{font-size:16px;gap:9px}.brand>span{padding-right:10px;font-size:21px}.outline{padding:7px 11px}.intro{display:block;position:relative;padding:50px 0 44px}.hero{background:radial-gradient(ellipse at 98% 16%,#102736,transparent 50%)}.art{position:absolute;right:-3%;top:18px;width:30%;max-width:135px;pointer-events:none}.bio h2{font-size:21px}h1{font-size:min(14.2vw,80px);margin:28px 0 18px}.actions{gap:15px}.solid{padding:12px 14px}a{font-size:14px}.bio p{margin:16px 0 24px}section,footer{padding:40px 0}.heading{flex-wrap:wrap}.heading a{font-size:13px}.grid{margin-top:24px}.links{gap:15px}.links strong{width:100%}article{padding:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}article:hover{transform:none}}
+
+/* Skills and profiles */
+.stack{margin-top:30px;border-block:1px solid var(--line)}
+.skill-row{display:grid;grid-template-columns:19% 1fr;align-items:center;padding:24px 0}
+.skill-row+.skill-row{border-top:1px solid var(--line)}
+.skill-row ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:18px 4px}
+.skill-row li{display:grid;justify-items:center;gap:11px;font-size:14px;color:#d5e1ec;font-weight:500}
+.skill-row img{width:38px;height:38px;object-fit:contain}
+.logo-express,.logo-fastify,.logo-github,.logo-ollama,.logo-prisma{filter:brightness(0) invert(.96)}
+.logo-codechef{filter:brightness(0) invert(.92)}
+#skills .links{border:0;margin:0;padding:30px 0 0}
+.links a{display:inline-flex;align-items:center;gap:9px}
+.links img{width:21px;height:21px}
+.links a:hover{color:var(--accent);text-decoration:none}
+@media(max-width:1000px){
+ .skill-row{display:block}.skill-row h3{margin-bottom:22px}
+ .skill-row ul{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .skill-row li{font-size:13px}
+ .links strong{width:100%}
+}
+@media(max-width:720px){
+ .skill-row ul{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px}
+ .skill-row li{font-size:clamp(11px,3.2vw,13px)}
+ .skill-row img{width:32px;height:32px}
+ #skills .links{display:grid;grid-template-columns:1fr 1fr;gap:20px 10px}
+ .links strong{grid-column:1/-1}
+}
+@media(max-width:350px){.skill-row ul{grid-template-columns:repeat(3,1fr)}}
+
+/* Motion stays brief and only plays once as each section enters. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+ .bio>*,.art,.enter{animation:enter .55s cubic-bezier(.22,1,.36,1) backwards;animation-delay:var(--delay,0ms)}
+ .bio h1{--delay:45ms}.bio h2,.art{--delay:90ms}.bio p{--delay:125ms}.bio .actions{--delay:155ms}
+ .solid,.outline,article,.skill-row img,.links img,article a:after{transition:transform .32s cubic-bezier(.22,1,.36,1),background-color .25s,border-color .25s,color .25s}
+ nav a{position:relative}
+ nav a:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+ @media(hover:hover){
+  .skill-row li:hover img,.links a:hover img{transform:translateY(-3px) scale(1.06)}
+  .solid:hover,.outline:hover{transform:translateY(-2px)}
+  article:hover a:after{transform:translate(2px,-2px)}
+ }
+}
+@media(prefers-reduced-motion:reduce){canvas{transform:none!important}}
