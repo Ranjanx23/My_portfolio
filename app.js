@@ -1,5 +1,12 @@
 const $=s=>document.querySelector(s)
 const modal=$('dialog'), panel=$('section'), sound=$('#sound')
+// The footer is the single source for profile URLs and usernames.
+const profiles=[...document.querySelectorAll('.profiles a')].map(link=>{
+ const handle=link.pathname.split('/').filter(Boolean).pop()
+ link.title=link.textContent+' · @'+handle
+ link.setAttribute('aria-label',link.title)
+ return '<a class="profile" target="_blank" rel="noopener" href="'+link.href+'">'+link.innerHTML+'<span>@'+handle+' ↗</span></a>'
+})
 const pages={
  about:['About me',`<p>I'm Ranjan Kumar Sahu, also known as Yug. I study computer science at Bosscoder School of Technology in Bengaluru.</p><p>I build interactive websites and practise data structures in Java. One of my projects, TouchGrass AI, gives me a reason to step away from the screen.</p><a href="#projects">Explore my projects →</a>`],
  projects:['Projects',[
@@ -8,8 +15,8 @@ const pages={
  ['web_dev_assignment','Web Lab','Responsive layouts and front-end exercises in HTML and CSS.'],
  ['Ranjanx23','YUG on GitHub','The pixel-art profile that inspired this portfolio.']
  ].map(([repo,name,desc])=>`<a target="_blank" rel="noopener" href="https://github.com/Ranjanx23/${repo}">${name} ↗<span>${desc}</span></a>`).join('')],
- skills:['Skills',`<article>Java & DSA<span>Arrays, recursion, linked lists, stacks and sorting</span></article><article>Web development<span>HTML, CSS Grid, Flexbox, JavaScript, Node.js and Express</span></article><article>Tools<span>Git, GitHub and Ollama</span></article><a href="https://leetcode.com/u/iyugx23/" target="_blank" rel="noopener">LeetCode ↗</a>`],
- contact:['Contact',`<p>Want to build something together? Send me a message on LinkedIn or find my work on GitHub.</p>`+[...document.querySelectorAll('footer a')].map(a=>`<a href="${a.href}" target="_blank" rel="noopener">${a.textContent} ↗<span>${a.href.split('/').pop()}</span></a>`).join('')],
+ skills:['Skills',`<article>Java & DSA<span>Arrays, recursion, linked lists, stacks and sorting</span></article><article>Web development<span>HTML, CSS Grid, Flexbox, JavaScript, Node.js and Express</span></article><article>Tools<span>Git, GitHub and Ollama</span></article><article>Agentic AI<span>Python, prompting and tool calling</span></article><a href="#contact">Coding profiles ↗</a>`],
+ contact:['Player links',`<p>Find my code, follow my practice or message me on LinkedIn.</p>`+profiles.join('')],
  game:['Star Rush',`<p>Tap the moving star as many times as you can in 15 seconds.</p><p id="score" role="status"></p><div id="arena"><button class="btn" id="start">Start</button></div>`]
 }
 let audio,enabled=false,timer,best=0

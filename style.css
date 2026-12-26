@@ -52,3 +52,28 @@ footer{min-height:66px;gap:18px;font-size:14px}small{font-size:10px;gap:4px}time
 }
 @media(max-width:380px){small{display:none}footer{justify-content:center}nav{font-size:13px}.btn{padding:0 8px}dialog{padding:24px 18px}}
 @media(prefers-reduced-motion:reduce){b{animation:none}}
+.profiles,.profile{display:flex;align-items:center}
+.profiles{gap:clamp(16px,2vw,36px)}
+.profiles a{font-size:16px;transition:transform .16s}
+.profiles a:hover{transform:translateY(-3px)}
+.profiles a:last-child svg,.profile:last-child svg{fill:#63baff}
+.profile{gap:12px}
+.profile span{margin:0 0 0 auto;color:#ded6ff}
+.profile:hover span{color:var(--mint)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.sky:before,.sky:after{content:"";position:absolute;top:12%;left:40%;width:94px;height:2px;background:linear-gradient(90deg,#fff,#fb85ff,transparent);opacity:0;animation:shoot 8s infinite}
+.sky:after{left:85%;top:17%;animation-delay:4s}
+@keyframes shoot{0%{transform:rotate(-32deg)}4%{opacity:1}14%,100%{transform:rotate(-32deg) translateX(-310px);opacity:0}}
+@media(max-width:1150px){footer small{display:none}footer{justify-content:center}}
+@media(max-width:850px){
+footer{min-height:80px}
+.profiles{width:100%;justify-content:space-between;gap:0}
+.profiles a{font-size:clamp(10px,2.7vw,14px);flex-direction:column;gap:7px;text-shadow:0 1px 4px black}
+.profiles svg{width:21px}
+.profile{font-size:14px;gap:7px}
+.profile span{font-size:13px}
+body{background-size:auto,auto 63%;background-position:center,80% 88%}
+}
+@media(max-width:350px){.profiles a{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.sky{display:none}.profiles a:hover{transform:none}}
