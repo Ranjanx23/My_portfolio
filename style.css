@@ -12,9 +12,8 @@ svg{width:22px;fill:currentColor}
 .logo span,i,em{color:var(--mint);font-style:normal}
 nav{gap:clamp(18px,3vw,54px)}
 nav a{position:relative;padding:10px 0}
-nav a.active,a:hover,button:hover,#sound[aria-pressed=true]{color:var(--mint)}
+nav a.active,a:hover,button:hover{color:var(--mint)}
 .active:after{content:"";position:absolute;height:3px;bottom:1px;width:100%;background:currentColor}
-#sound{padding:8px;border:2px solid #ffffff66;border-radius:6px;background:#100e3888}
 main{margin:auto 0 auto 2%}
 .eyebrow{font:12px Pixel;letter-spacing:2px;color:var(--mint);gap:12px}
 b{height:10px;width:10px;background:currentColor;box-shadow:0 0 14px;animation:pulse 2s infinite}

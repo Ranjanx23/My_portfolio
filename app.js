@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s)
-const modal=$('dialog'), panel=$('section'), sound=$('#sound')
+const modal=$('dialog'), panel=$('section')
 // The footer is the single source for profile URLs and usernames.
 const profiles=[...document.querySelectorAll('.profiles a')].map(link=>{
  const handle=link.pathname.split('/').filter(Boolean).pop()
@@ -19,23 +19,8 @@ const pages={
  contact:['Player links',`<p>Find my code, follow my practice or message me on LinkedIn.</p>`+profiles.join('')],
  game:['Star Rush',`<p>Tap the moving star as many times as you can in 15 seconds.</p><p id="score" role="status"></p><div id="arena"><button class="btn" id="start">Start</button></div>`]
 }
-let audio,enabled=false,timer,best=0
+let timer,best=0
 try{best=Number(localStorage.getItem('rushBest'))||0}catch{}
-function beep(hz){
- if(!enabled||!window.AudioContext)return
- audio??=new AudioContext()
- const wave=audio.createOscillator(), gain=audio.createGain()
- wave.type='square';wave.frequency.value=hz
- wave.connect(gain).connect(audio.destination)
- gain.gain.value=.035
- gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.09)
- wave.start();wave.stop(audio.currentTime+.1)
-}
-sound.onclick=()=>{
- enabled=!enabled;sound.setAttribute('aria-pressed',enabled)
- $('#waves').setAttribute('d',enabled?'M15 8q4 4 0 8m3-11q7 7 0 14':'M16 9l6 6m0-6-6 6')
- beep(700)
-}
 function game(){
  const arena=$('#arena'), score=$('#score')
  function ready(){
@@ -55,7 +40,7 @@ function game(){
     score.textContent='Time up! Stars '+points+'  |  Best '+best
     arena.innerHTML='<button class="btn" id="start">Play again</button>';ready()
    }
-   star.onclick=()=>{if(performance.now()<end){points++;beep(800);move()}tick()}
+   star.onclick=()=>{if(performance.now()<end){points++;move()}tick()}
    move();tick();timer=setInterval(tick,150)
   }
  }
@@ -70,7 +55,6 @@ function route(){
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
  if(key==='game')game()
- beep(490)
 }
 function closePage(){history.replaceState(null,'','#home');route()}
 $('#close').onclick=closePage
