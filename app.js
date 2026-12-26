@@ -11,8 +11,10 @@ function point(t) {
   return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a),z]
 }
 const rings=[]
-for(let i=0;i<340;i++){
-  const t=tau*i/340
+const compact = matchMedia("(max-width:760px)").matches
+const count = compact ? 96 : 340
+for(let i=0;i<count;i++){
+  const t=tau*i/count
   const [x,y,z]=point(t)
   const [dx,dy,dz]=point(t+0.001).map((v,j)=>v-[x,y,z][j])
   rings.push({x,y,z, angle:Math.atan2(dy,dx), ratio:Math.abs(dz)/Math.hypot(dx,dy,dz)})
@@ -28,7 +30,7 @@ for(const {x,y,z,angle,ratio} of rings.sort((a,b)=>a.z-b.z)){
   ctx.ellipse(126*x,126*y,Math.max(0.4,87*ratio),87,angle,0,tau)
   ctx.fillStyle='hsl('+hue+' 70% 8%)'
   ctx.fill()
-  ctx.lineWidth=2.6
+  ctx.lineWidth=compact ? 9 : 2.6
   ctx.strokeStyle='hsl('+hue+' 94% '+(51+z*22)+'%)'
   ctx.stroke()
 }
