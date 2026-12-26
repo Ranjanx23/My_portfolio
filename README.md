@@ -1,9 +1,7 @@
-# YUG.exe | Ranjan Kumar Sahu
+# Ranjan Kumar Sahu
 
-My pixel-art portfolio set above Bengaluru at sunset. Explore projects, skills and contact links or play Star Rush, a 15-second game with a local high score. The game runs silently.
+Software engineering portfolio with selected projects, technical skills and a downloadable résumé.
 
-Open index.html directly or run `python3 -m http.server 8000` from the repository. No build step or API keys required.
+[Résumé](Ranjan-Kumar-Sahu-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/ranjanx08) · [GitHub](https://github.com/Ranjanx23)
 
-[LinkedIn](https://www.linkedin.com/in/ranjanx08) · [GitHub](https://github.com/Ranjanx23)
-
-Press Start 2P is bundled under the SIL Open Font License (OFL.txt).
+Open index.html in a browser. The page uses HTML, CSS and inline SVG without a build step.
